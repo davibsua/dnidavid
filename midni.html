@@ -1,8 +1,9 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="es">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <!-- Prevención de zoom y respeto al área segura del móvil -->
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover"/>
   <title>mi DNI</title>
   <link rel="stylesheet" href="styles.css" />
   <link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet" />
@@ -12,18 +13,34 @@
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
   <meta name="apple-mobile-web-app-title" content="miDNI" />
+
+  <style>
+    /* Efecto de fondo oscuro y desenfocado al abrir el menú */
+    #backdrop {
+      display: none;
+      position: fixed;
+      top: 0; left: 0; width: 100%; height: 100%;
+      background: rgba(0, 0, 0, 0.4);
+      backdrop-filter: blur(3px); /* Efecto cristal */
+      z-index: 999; /* Por debajo del menú que tiene 1000 */
+    }
+  </style>
 </head>
 <body>
   
-  <button id="btnBack" aria-label="Atrás" style="all:unset; cursor:pointer; color:#1e7cd8; font-weight:600; font-size:large; display:flex; align-items:center; margin: 20px;">
-    <span class="material-icons" style="font-size:20px; margin-right:6px;">arrow_back_ios</span> Atrás
-  </button>
+  <!-- Usamos el ID "atras" que ya configuramos en styles.css -->
+  <a id="atras" href="javascript:history.back()">
+    <span class="material-icons">arrow_back_ios</span> Atrás
+  </a>
 
   <div class="container-gris" id="dniContainer">
     <p id="minombre">SAÚL ROMERO GUERRA</p>
     <p>DNI</p>
     <p id="dninum">NUM: 45396597-W </p>
   </div>
+
+  <!-- Capa oscura para el menú -->
+  <div id="backdrop"></div>
 
   <div id="menuOpciones" class="overlay-menu" style="display: none;">
     <a href="dni.html" class="lightbluebutton">VER DOCUMENTO</a>
@@ -41,18 +58,26 @@
     const dniContainer = document.getElementById('dniContainer'); 
     const menuOpciones = document.getElementById('menuOpciones');
     const cerrarMenu = document.getElementById('cerrarMenu');
+    const backdrop = document.getElementById('backdrop');
 
+    // Al hacer clic en el DNI, mostramos el menú y el fondo oscuro
     dniContainer.addEventListener('click', () => {
-      menuOpciones.style.display = 'block';
+      menuOpciones.style.display = 'flex'; // 'flex' mantiene la estructura de tus botones
+      backdrop.style.display = 'block';
     });
 
-    cerrarMenu.addEventListener('click', () => {
+    // Función para cerrar el menú
+    const closeMenu = () => {
       menuOpciones.style.display = 'none'; 
-    });
+      backdrop.style.display = 'none';
+    };
 
-    document.getElementById('btnBack').addEventListener('click', () => {
-      history.back();
+    // Cerramos el menú al pulsar "Cerrar" o al tocar el fondo oscuro
+    cerrarMenu.addEventListener('click', (e) => {
+      e.preventDefault(); // Evita que la página salte hacia arriba
+      closeMenu();
     });
+    backdrop.addEventListener('click', closeMenu);
 
     if ('serviceWorker' in navigator) {
       navigator.serviceWorker.register('/service-worker.js')

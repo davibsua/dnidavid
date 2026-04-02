@@ -1,8 +1,9 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="es">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <!-- Prevención de zoom y respeto al área segura del móvil -->
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover"/>
   <title>Documento DNI</title>
   <link rel="stylesheet" href="styles.css" />
   <link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet" />
@@ -15,31 +16,59 @@
 </head>
 <body>
 
-  <button id="btnBack" aria-label="Atrás" style="all:unset; cursor:pointer; color:#1e7cd8; font-weight:600; font-size:large; display:flex; align-items:center; margin: 20px;">
-    <span class="material-icons" style="font-size:20px; margin-right:6px;">arrow_back_ios</span> miDNI
-  </button>
+  <!-- Usamos el botón atrás estandarizado que configuramos en styles.css -->
+  <a id="atras" href="javascript:history.back()">
+    <span class="material-icons">arrow_back_ios</span> miDNI
+  </a>
 
-  <img src="images/foto_dni_saul.png" class="dnifoto" />
+  <!-- Foto del DNI -->
+  <img src="images/foto_dni_saul.png" class="dnifoto" alt="Foto del Documento" />
 
+  <!-- Contenedor de datos técnicos estructurado para lectura móvil -->
   <div class="container-gris">
-    <h3>AUTENTICACIÓN</h3>
+    <h3 style="margin-top: 5px; color: rgb(0, 119, 255); font-size: 1.1rem; text-align: center; font-weight: 800;">AUTENTICACIÓN</h3>
+    
     <p>Autenticación Activa</p>
     <p>Autenticación Pasiva</p>
-    <p>Serial <br>number:-1</p>
-    <p>Signature<br>algorithm:sha256WithRSAEncryption</p>
-    <p>Public key<br>algorithm: rsaEncryption</p>
-    <p>Certificate<br>fingerprint: 10:FD:6a:F5:77:8D:78:74:6D:69:A5:A9:F4:09:49:DF</p>
-    <p>Issuer:CN=CSCA SPAIN,serialNumber=3,O=DIRECCION GENERAL DE LA POLICIA,C=ES </p>
-    <p>Subject:CN=DS n-eID SPAIN,OU=PASSPORT,O=DIRECCION GENERAL DE LA POLICIA,C=ES</p>
-    <p>Valid from: Apr 21 08:07:32 2021 GMT</p>
-    <p>Valid to: Jul 21 08:07:32 2031 GMT</p>
+    
+    <!-- Separador sutil -->
+    <hr style="border: 0; border-top: 1px solid rgba(0,0,0,0.1); margin: 15px 0;">
+    
+    <p>Serial number:<br>
+      <span style="color: #666; font-weight: 500; font-size: 0.9rem;">-1</span>
+    </p>
+    
+    <p>Signature algorithm:<br>
+      <span style="color: #666; font-weight: 500; font-size: 0.9rem;">sha256WithRSAEncryption</span>
+    </p>
+    
+    <p>Public key algorithm:<br>
+      <span style="color: #666; font-weight: 500; font-size: 0.9rem;">rsaEncryption</span>
+    </p>
+    
+    <p style="word-break: break-word;">Certificate fingerprint:<br>
+      <span style="color: #666; font-weight: 500; font-size: 0.9rem; letter-spacing: 0.5px;">10:FD:6a:F5:77:8D:78:74:6D:69:A5:A9:F4:09:49:DF</span>
+    </p>
+    
+    <p style="word-break: break-word;">Issuer:<br>
+      <span style="color: #666; font-weight: 500; font-size: 0.9rem;">CN=CSCA SPAIN,serialNumber=3,O=DIRECCION GENERAL DE LA POLICIA,C=ES</span>
+    </p>
+    
+    <p style="word-break: break-word;">Subject:<br>
+      <span style="color: #666; font-weight: 500; font-size: 0.9rem;">CN=DS n-eID SPAIN,OU=PASSPORT,O=DIRECCION GENERAL DE LA POLICIA,C=ES</span>
+    </p>
+    
+    <p>Valid from:<br>
+      <span style="color: #666; font-weight: 500; font-size: 0.9rem;">Apr 21 08:07:32 2021 GMT</span>
+    </p>
+    
+    <p>Valid to:<br>
+      <span style="color: #666; font-weight: 500; font-size: 0.9rem;">Jul 21 08:07:32 2031 GMT</span>
+    </p>
   </div>
 
   <script>
-    document.getElementById('btnBack').addEventListener('click', () => {
-      history.back();
-    });
-
+    // Registro del Service Worker
     if ('serviceWorker' in navigator) {
       navigator.serviceWorker.register('/service-worker.js')
         .then(reg => console.log('✅ Service Worker registrado'))

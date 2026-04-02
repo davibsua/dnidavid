@@ -1,9 +1,10 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="es">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
-  <title>Document</title>
+  <!-- MEJORA APP: Previene el zoom accidental al hacer doble toque y respeta el notch de los móviles modernos -->
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover"/>
+  <title>miDNI</title>
   <link rel="stylesheet" href="styles.css" />
   <link rel="manifest" href="/manifest.json">
   <link rel="apple-touch-icon" href="icons/logo192.png">
@@ -28,13 +29,18 @@
     </a>
 
     <a href="midni.html" class="boton-gris">
-      <p class="letra-normal">DOCUMENTOS EN EL MÓVIL</p>
-      <p class="letra-azul">SU DNI, NIE, O PASAPORTE EN EL MÓVIL</p>
+      <!-- Mantenemos la estructura de divs para flexbox si es necesario, o directamente los p como lo tenías -->
+      <div class="contenedor-texto-boton">
+        <p class="letra-normal">DOCUMENTOS EN EL MÓVIL</p>
+        <p class="letra-azul">SU DNI, NIE, O PASAPORTE EN EL MÓVIL</p>
+      </div>
     </a>
 
     <a href="inicio_sesion.html" class="boton-gris">
-      <p class="letra-normal">COMPROBAR DOCUMENTOS</p>
-      <p class="letra-azul">COMPROBACIÓN DESDE PASSKIT</p>
+      <div class="contenedor-texto-boton">
+        <p class="letra-normal">COMPROBAR DOCUMENTOS</p>
+        <p class="letra-azul">COMPROBACIÓN DESDE PASSKIT</p>
+      </div>
     </a>
   </div>
 
